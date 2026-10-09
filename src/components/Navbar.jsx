@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
-
-const WAITLIST_URL = 'https://app.himama.com/enrollments/new?account_id=learninggroveacademy'
+import { Link, NavLink } from 'react-router-dom'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -19,12 +17,11 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="container">
         <NavLink to="/" className="nav-logo" onClick={() => setOpen(false)}>
-          <img
-            src="https://static.wixstatic.com/media/763cd0_25819540db5d4d42999e6a2037ab47f9~mv2.png"
-            alt="The Nestery"
-            onError={e => { e.target.style.display = 'none' }}
-          />
-          <span>The Nestery</span>
+          <img src="/logo-mark.png" alt="" width="48" height="48" />
+          <span className="nav-logo-text">
+            The Nestery
+            <small>Child Care Centre</small>
+          </span>
         </NavLink>
 
         {/* Desktop nav */}
@@ -42,9 +39,9 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary nav-cta">
+          <Link to="/waitlist" className="btn btn-primary nav-cta">
             Join Waitlist
-          </a>
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -71,9 +68,9 @@ export default function Navbar() {
             {l.label}
           </NavLink>
         ))}
-        <a href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+        <Link to="/waitlist" className="btn btn-primary" onClick={() => setOpen(false)}>
           Join Waitlist
-        </a>
+        </Link>
       </div>
     </nav>
   )

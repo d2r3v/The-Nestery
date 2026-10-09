@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'
+import { SITE, FORMSPREE } from '../site'
+import { submitForm } from '../forms'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -9,26 +10,25 @@ export default function Contact() {
   })
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState(false)
 
   const set = field => e => setForm(f => ({ ...f, [field]: e.target.value }))
 
   const handleSubmit = async e => {
     e.preventDefault()
     setSubmitting(true)
+    setError(false)
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: `${form.firstName} ${form.lastName}`,
-          email: form.email,
-          phone: form.phone,
-          message: form.message,
-        }),
+      await submitForm(FORMSPREE.contact, {
+        _subject: 'Website message',
+        name: `${form.firstName} ${form.lastName}`,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
       })
-      if (res.ok) setSubmitted(true)
+      setSubmitted(true)
     } catch {
-      alert('Something went wrong. Please email us directly at info@learninggroveacademy.ca')
+      setError(true)
     } finally {
       setSubmitting(false)
     }
@@ -52,7 +52,7 @@ export default function Contact() {
                 <div className="ci-icon">📍</div>
                 <div>
                   <strong>Address</strong>
-                  <p>10557 Keele Street Unit #5<br />Maple/Vaughan, ON L6A 0J5</p>
+                  <p>{SITE.addressLine1}<br />{SITE.addressLine2}</p>
                 </div>
               </div>
 
@@ -60,7 +60,7 @@ export default function Contact() {
                 <div className="ci-icon">📞</div>
                 <div>
                   <strong>Phone</strong>
-                  <p><a href="tel:2893044404">289-304-4404</a></p>
+                  <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
                 </div>
               </div>
 
@@ -68,32 +68,32 @@ export default function Contact() {
                 <div className="ci-icon">✉️</div>
                 <div>
                   <strong>Email</strong>
-                  <p><a href="mailto:info@learninggroveacademy.ca">info@learninggroveacademy.ca</a></p>
+                  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
                 </div>
               </div>
 
-              <div className="contact-info-item">
-                <div className="ci-icon">📷</div>
-                <div>
-                  <strong>Instagram</strong>
-                  <p>
-                    <a
-                      href="https://www.instagram.com/learninggroveacademy"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      @learninggroveacademy
-                    </a>
-                  </p>
+              {SITE.instagram && (
+                <div className="contact-info-item">
+                  <div className="ci-icon">📷</div>
+                  <div>
+                    <strong>Instagram</strong>
+                    <p>
+                      <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
+                        {SITE.instagram.handle}
+                      </a>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div style={{ marginTop: '24px', padding: '16px', background: '#fff', borderRadius: 'var(--radius-sm)', fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6' }}>
                 <strong style={{ display: 'block', marginBottom: '4px', color: 'var(--text)' }}>
                   Interested in enrolling?
                 </strong>
-                Spaces fill quickly. We recommend joining our waitlist to secure your
-                child's spot while we're in touch.
+                Join our waitlist and we'll contact you as spaces become available.
+                <Link to="/waitlist" style={{ display: 'block', marginTop: '8px', color: 'var(--green)', fontWeight: 700 }}>
+                  Join our Waitlist →
+                </Link>
               </div>
             </div>
 
@@ -155,7 +155,7 @@ export default function Contact() {
                       <input
                         id="phone"
                         type="tel"
-                        placeholder="905-555-0000"
+                        placeholder="416-555-0000"
                         value={form.phone}
                         onChange={set('phone')}
                       />
@@ -171,6 +171,13 @@ export default function Contact() {
                         required
                       />
                     </div>
+
+                    {error && (
+                      <p className="form-error">
+                        Sorry, your message could not be sent. Please email us at{' '}
+                        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call {SITE.phone}.
+                      </p>
+                    )}
 
                     <button
                       type="submit"

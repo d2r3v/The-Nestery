@@ -7,12 +7,17 @@ import Gallery from './pages/Gallery'
 import About from './pages/About'
 import FAQs from './pages/FAQs'
 import Contact from './pages/Contact'
+import Waitlist from './pages/Waitlist'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return null
 }
 
@@ -29,6 +34,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/waitlist" element={<Waitlist />} />
         </Routes>
       </main>
       <Footer />

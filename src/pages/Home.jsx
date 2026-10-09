@@ -1,48 +1,14 @@
 import { Link } from 'react-router-dom'
+import { SITE, PROGRAMS } from '../site'
 
-const WAITLIST_URL = 'https://app.himama.com/enrollments/new?account_id=learninggroveacademy'
-
-const WIX = id => `https://static.wixstatic.com/media/${id}~mv2.jpg`
-
-const programs = [
-  {
-    img: '763cd0_b6e5153a69394119b7fc6ea3bcacbe96',
-    emoji: '🧸',
-    name: 'Toddler Room',
-    age: '18 Months – 2.5 Years',
-    desc: 'Designed for curious, energetic little ones ready to explore their world with growing independence through music and hands-on play.',
-  },
-  {
-    img: '763cd0_ccaac371880945d7a858465a5d957104',
-    emoji: '🖍️',
-    name: 'Preschool Room',
-    age: '2.5 – 4 Years',
-    desc: 'Where growing minds begin to blossom! Supports the exciting transition from toddlerhood with a focus on literacy and social skills.',
-  },
-]
-
-const testimonials = [
-  {
-    text: 'Our toddler can be a bit shy, but the teachers really took the time to get to know him. Now he\'s running around, making friends, and even starting to try new things. The staff\'s calm and caring approach has made a huge difference for our whole family.',
-    name: 'Jason & Emily K',
-    room: 'Toddler Room Parents',
-  },
-  {
-    text: 'We\'ve tried a few places, but here the preschool teachers actually listen to our daughter and encourage her curiosity without forcing anything. She\'s excited to share what she\'s learned every day. Plus, the management team genuinely cares about the kids and parents.',
-    name: 'Amanda R',
-    room: 'Preschool Room Parent',
-  },
-]
+const feelings = ['Safe', 'Seen', 'Heard', 'Supported', 'Curious', 'Confident']
 
 const galleryPreview = [
-  '763cd0_98746ffaf6f44cbcae6f6bb847b5ed76', // colorful art wall — featured large
-  '763cd0_bed06aa783e64381abfd51b75a9645ca',
-  '763cd0_d9b3105cac174a48bb9e6d4775d12179',
-  '763cd0_050ffff93a554810967a0c57e5d07f4e',
-  '763cd0_249e72c869974199932fbac8c808bbb3',
-  '763cd0_52999549a22b4f83948c178ce7621328', // crafts — wide bottom
-  '763cd0_c48c8fddcd014cb3af5b0b73748af530',
-  '763cd0_7967671c06444dea94fcdfae6fbbad8e',
+  '/images/finger-painting.webp',
+  '/images/toddlers-walking.jpg',
+  '/images/outdoor-discovery.jpg',
+  '/images/block-tower.jpg',
+  '/images/baby-crawling.jpg',
 ]
 
 export default function Home() {
@@ -53,20 +19,21 @@ export default function Home() {
         <div className="container">
           <div>
             <div className="hero-badge">
-              <span>🌿</span> Early Childhood Education Centre
+              <span>🌿</span> Welcome to The Nestery Child Care Centre
             </div>
             <h1>
               Play, Learn,<br />
               <span>Grow, Repeat!</span>
             </h1>
             <p>
-              Nurturing young minds, one playtime at a time. A warm, enriching
-              environment in Maple/Vaughan, ON for children 18 months to 4 years.
+              Every child deserves a safe, nurturing, and inspiring place to grow,
+              learn, and belong. Infant, Toddler, and Preschool programs in
+              {' '}{SITE.city} for children {SITE.ages}.
             </p>
             <div className="hero-actions">
-              <a href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <Link to="/waitlist" className="btn btn-primary">
                 Join our Waitlist
-              </a>
+              </Link>
               <Link to="/programs" className="btn btn-outline">
                 Our Programs
               </Link>
@@ -74,16 +41,16 @@ export default function Home() {
           </div>
           <div className="hero-mosaic">
             <div className="hero-mosaic-main">
-              <img src={WIX('763cd0_98746ffaf6f44cbcae6f6bb847b5ed76')} alt="Colorful classroom at The Nestery" />
+              <img src="/images/classroom-circle.webp" alt="Educator playing a game with preschool children on a classroom rug" />
             </div>
             <div className="hero-mosaic-sm">
-              <img src={WIX('763cd0_ccaac371880945d7a858465a5d957104')} alt="Outdoor playground" />
+              <img src="/images/finger-painting.webp" alt="Child finger painting" />
             </div>
             <div className="hero-mosaic-sm">
-              <img src={WIX('763cd0_52999549a22b4f83948c178ce7621328')} alt="Children doing crafts" />
+              <img src="/images/garden.webp" alt="Preschoolers exploring a garden" />
             </div>
             <div className="hero-mosaic-badge">
-              <span>🌟</span> Established 2021
+              <span>🌟</span> Now accepting waitlist registrations
             </div>
           </div>
         </div>
@@ -94,20 +61,20 @@ export default function Home() {
         <div className="container">
           <div className="stats-strip-grid">
             <div className="strip-stat">
-              <strong>2</strong>
+              <strong>3</strong>
               <span>Programs</span>
             </div>
             <div className="strip-stat">
-              <strong>2h+</strong>
-              <span>Outdoor Play Daily</span>
+              <strong>6m–4y</strong>
+              <span>Ages Welcomed</span>
             </div>
             <div className="strip-stat">
-              <strong>10:1</strong>
-              <span>Low Child Ratios</span>
+              <strong>1:3</strong>
+              <span>Infant Ratio</span>
             </div>
             <div className="strip-stat">
-              <strong>2021</strong>
-              <span>Established</span>
+              <strong>Play</strong>
+              <span>Based &amp; Emergent</span>
             </div>
           </div>
         </div>
@@ -118,78 +85,84 @@ export default function Home() {
         <div className="container">
           <div className="welcome-grid">
             <div className="welcome-image">
-              <img
-                src={WIX('763cd0_050ffff93a554810967a0c57e5d07f4e')}
-                alt="Classroom at The Nestery"
-              />
+              <img src="/images/toddlers-walking.jpg" alt="Two toddlers walking hand in hand" />
             </div>
             <div className="welcome-text">
               <p className="section-label">Welcome</p>
-              <h2 className="section-title">Welcome to The Nestery</h2>
+              <h2 className="section-title">A Place to Grow, Learn, and Belong</h2>
               <p className="section-subtitle">
-                At The Nestery, we provide a warm, enriching environment
-                where children from 18 months through 4 years can explore, grow,
-                and thrive at their own pace.
+                From their earliest days with us, we take the time to know each child
+                as an individual: their personality, interests, strengths, needs, and
+                unique way of learning. We believe children learn best when they are
+                given the freedom to play, explore, wonder, create, and build
+                meaningful relationships.
               </p>
               <p className="section-subtitle" style={{ marginTop: '16px' }}>
-                Our program nurtures each child's natural curiosity through meaningful,
-                hands-on experiences that inspire independence, confidence, and a love
-                of learning.
+                Our programs for Infants, Toddlers, and Preschoolers are guided by an
+                emergent, play-based approach that begins with children's interests,
+                ideas, questions, and natural curiosity. Our educators observe, listen,
+                and thoughtfully respond to what children are discovering, creating
+                meaningful experiences that extend their learning and encourage them
+                to explore the world around them.
               </p>
-              <div className="welcome-features">
-                <div className="welcome-feature">
-                  <div className="feature-icon">🌿</div>
-                  <div>
-                    <strong>Emergent Play-Based Curriculum</strong>
-                    <p>Learning built around children's natural interests and developmental stages.</p>
-                  </div>
-                </div>
-                <div className="welcome-feature">
-                  <div className="feature-icon accent">☀️</div>
-                  <div>
-                    <strong>Minimum 2 Hours Outdoor Play Daily</strong>
-                    <p>Fresh air, movement, and discovery, every single day, weather permitting.</p>
-                  </div>
-                </div>
-                <div className="welcome-feature">
-                  <div className="feature-icon">🍽️</div>
-                  <div>
-                    <strong>Home-Style Cooked Meals</strong>
-                    <p>Nutritious, freshly prepared meals provided for all children.</p>
-                  </div>
-                </div>
-              </div>
               <div style={{ marginTop: '28px' }}>
-                <Link to="/about" className="btn btn-primary">Learn More About Us</Link>
+                <Link to="/about" className="btn btn-primary">Our Philosophy</Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Programs */}
+      {/* Everyday learning */}
       <section className="section section-warm">
+        <div className="container narrow-center">
+          <p className="section-label">Everyday Moments</p>
+          <h2 className="section-title">Every Moment Is a Chance to Learn</h2>
+          <p className="section-subtitle">
+            Whether building with blocks, investigating nature, creating art,
+            exploring music, listening to stories, engaging in STEAM experiences, or
+            learning alongside friends, everyday moments become opportunities to
+            develop new skills, make connections, solve problems, and deepen
+            understanding.
+          </p>
+          <p className="section-subtitle" style={{ marginTop: '16px' }}>
+            Through caring relationships and intentional learning experiences, we
+            support children as they develop confidence, independence, creativity,
+            communication, and a lifelong love of learning.
+          </p>
+          <p className="feelings-intro">
+            Most importantly, we strive to create an environment where every child feels:
+          </p>
+          <ul className="feelings">
+            {feelings.map(f => <li key={f}>{f}.</li>)}
+          </ul>
+        </div>
+      </section>
+
+      {/* Programs */}
+      <section className="section">
         <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '560px', margin: '0 auto' }}>
+          <div className="narrow-center">
             <p className="section-label">Our Programs</p>
-            <h2 className="section-title">Tailored Learning Experiences</h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Combining structure and play for different age groups, each room designed
-              to meet children exactly where they are.
+            <h2 className="section-title">Infant, Toddler &amp; Preschool</h2>
+            <p className="section-subtitle">
+              Each room is designed around an emergent, play-based approach,
+              complemented by intentional teaching and thoughtfully planned
+              learning experiences.
             </p>
           </div>
           <div className="programs-grid">
-            {programs.map(p => (
-              <div className="program-card" key={p.name}>
+            {PROGRAMS.map(p => (
+              <div className="program-card" key={p.slug}>
                 <div className="program-card-img">
-                  <img src={WIX(p.img)} alt={p.name} />
+                  <img src={p.img} alt={p.name} />
                 </div>
                 <div className="program-card-body">
-                  <div className="emoji">{p.emoji}</div>
+                  <div className="emoji">{p.icon}</div>
                   <h3>{p.name}</h3>
                   <span className="age-badge">{p.age}</span>
-                  <p>{p.desc}</p>
-                  <Link to="/programs" className="learn-more">
+                  <p>{p.summary}</p>
+                  <Link to={`/programs#${p.slug}`} className="learn-more">
                     Learn more →
                   </Link>
                 </div>
@@ -200,48 +173,18 @@ export default function Home() {
       </section>
 
       {/* Gallery Preview */}
-      <section className="section">
+      <section className="section section-alt">
         <div className="container">
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '8px' }}>
             <div>
               <p className="section-label">Gallery</p>
-              <h2 className="section-title">Life at The Nestery</h2>
+              <h2 className="section-title">Play, Explore, Discover</h2>
             </div>
             <Link to="/gallery" className="btn btn-outline">View All Photos</Link>
           </div>
           <div className="gallery-bento">
-            {galleryPreview.map((id, i) => (
-              <img
-                key={id}
-                src={WIX(id)}
-                alt={`The Nestery classroom photo ${i + 1}`}
-                loading="lazy"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="section testimonials-dark">
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '560px', margin: '0 auto' }}>
-            <p className="section-label">Families Love Us</p>
-            <h2 className="section-title">What Parents Say</h2>
-          </div>
-          <div className="testimonials-grid">
-            {testimonials.map(t => (
-              <div className="testimonial-card" key={t.name}>
-                <div className="testimonial-stars">★★★★★</div>
-                <blockquote>"{t.text}"</blockquote>
-                <div className="testimonial-author">
-                  <div className="author-avatar">{t.name[0]}</div>
-                  <div>
-                    <strong>{t.name}</strong>
-                    <span>{t.room}</span>
-                  </div>
-                </div>
-              </div>
+            {galleryPreview.map(src => (
+              <img key={src} src={src} alt="" loading="lazy" />
             ))}
           </div>
         </div>
@@ -252,13 +195,13 @@ export default function Home() {
         <div className="container">
           <h2>Start Their Journey</h2>
           <p>
-            Have questions? Connect with us to learn how we support your child's
-            early growth and development.
+            We're getting ready to welcome our first families. Join our waitlist
+            and we'll be in touch as spaces become available.
           </p>
           <div className="cta-actions">
-            <a href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" className="btn btn-white">
+            <Link to="/waitlist" className="btn btn-white">
               Join our Waitlist
-            </a>
+            </Link>
             <Link to="/contact" className="btn btn-outline-white">
               Contact Us
             </Link>
