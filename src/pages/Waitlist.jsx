@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { SITE, FORMSPREE, PROGRAMS } from '../site'
+import { SITE, FORMS, PROGRAMS } from '../site'
 import { submitForm } from '../forms'
 
 const emptyChild = () => ({ firstName: '', lastName: '', dob: '' })
@@ -40,7 +40,7 @@ export default function Waitlist() {
       data[`child_${i + 1}_date_of_birth`] = c.dob
     })
     try {
-      await submitForm(FORMSPREE.waitlist, data)
+      await submitForm(FORMS.waitlist, data)
       setSubmitted(true)
       window.scrollTo(0, 0)
     } catch {

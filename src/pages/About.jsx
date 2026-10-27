@@ -46,26 +46,13 @@ const resources = [
   'Early Learning for Every Child Today (ELECT)',
 ]
 
-const educatorsStrive = [
-  'Build warm and trusting relationships with children.',
-  'Listen to children’s ideas and perspectives.',
-  'Encourage curiosity and exploration.',
-  'Support children’s independence.',
-  'Create inclusive and engaging learning environments.',
-  'Respond thoughtfully to children’s individual needs.',
-  'Encourage positive relationships between children.',
-  'Support emotional development and self-regulation.',
-  'Reflect on their practice and continue learning professionally.',
-  'Partner with families to support each child’s development.',
-]
-
 export default function About() {
   return (
     <>
       <PageHero
         label="Who We Are"
         title="Our Philosophy & Program"
-        subtitle="We believe every child is capable, curious, competent, and full of potential."
+        subtitle={'We believe every child is capable, curious, competent, and full of\u00A0potential.'}
       />
 
       <section className="section">
@@ -212,43 +199,6 @@ export default function About() {
             <p className="closing-emphasis">
               We listen. We observe. We wonder. We explore. We learn together.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Educators */}
-      <section className="section section-alt" id="educators">
-        <div className="container">
-          <div className="about-intro-grid" style={{ marginBottom: 0 }}>
-            <div>
-              <p className="section-label">Our Educators</p>
-              <h2 className="section-title">Caring People. Thoughtful Educators. Meaningful Relationships.</h2>
-              <p className="section-subtitle" style={{ marginBottom: '16px' }}>
-                The heart of The Nestery Child Care Centre is our team.
-              </p>
-              <p className="section-subtitle" style={{ marginBottom: '16px' }}>
-                Our educators understand that caring for young children is about much
-                more than supervising a group. It is about building relationships,
-                creating meaningful learning environments, listening to children,
-                recognizing their individual needs, and helping them feel confident in
-                who they are.
-              </p>
-              <p className="section-subtitle">
-                Our educators take the time to know each child and understand what
-                makes them unique.
-              </p>
-            </div>
-            <div className="strive-card">
-              <h3>Our Educators Strive To:</h3>
-              <ul className="check-list">
-                {educatorsStrive.map(s => <li key={s}>{s}</li>)}
-              </ul>
-              <p>
-                We believe children thrive when they are surrounded by caring adults who
-                believe in them. At The Nestery, our educators are committed to creating
-                those relationships every day.
-              </p>
-            </div>
           </div>
         </div>
       </section>

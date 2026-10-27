@@ -3,12 +3,18 @@ import { SITE, PROGRAMS } from '../site'
 
 const feelings = ['Safe', 'Seen', 'Heard', 'Supported', 'Curious', 'Confident']
 
+const ratios = [
+  { room: 'Infant Room', ages: '6m – 18m', ratio: '1:3', label: 'Infant Ratio' },
+  { room: 'Toddler Room', ages: '18m – 2.5 yrs', ratio: '1:5', label: 'Toddler Ratio' },
+  { room: 'Preschool Room', ages: '2.5 yrs – 4 yrs', ratio: '1:8', label: 'Preschool Ratio' },
+]
+
 const galleryPreview = [
   '/images/finger-painting.webp',
   '/images/toddlers-walking.jpg',
   '/images/outdoor-discovery.jpg',
   '/images/block-tower.jpg',
-  '/images/baby-crawling.jpg',
+  '/images/kindergarten-friends.jpg',
 ]
 
 export default function Home() {
@@ -26,9 +32,11 @@ export default function Home() {
               <span>Grow, Repeat!</span>
             </h1>
             <p>
-              Every child deserves a safe, nurturing, and inspiring place to grow,
-              learn, and belong. Infant, Toddler, and Preschool programs in
-              {' '}{SITE.city} for children {SITE.ages}.
+              Every child deserves a safe, nurturing, and inspiring environment where
+              they can grow, learn, and thrive. Our Infant, Toddler, and Preschool
+              programs in Toronto, Ontario, welcome children from {SITE.ages},
+              supporting each child’s unique development through meaningful play,
+              exploration, and discovery.
             </p>
             <div className="hero-actions">
               <Link to="/waitlist" className="btn btn-primary">
@@ -60,22 +68,13 @@ export default function Home() {
       <section className="stats-strip">
         <div className="container">
           <div className="stats-strip-grid">
-            <div className="strip-stat">
-              <strong>3</strong>
-              <span>Programs</span>
-            </div>
-            <div className="strip-stat">
-              <strong>6m–4y</strong>
-              <span>Ages Welcomed</span>
-            </div>
-            <div className="strip-stat">
-              <strong>1:3</strong>
-              <span>Infant Ratio</span>
-            </div>
-            <div className="strip-stat">
-              <strong>Play</strong>
-              <span>Based &amp; Emergent</span>
-            </div>
+            {ratios.map(r => (
+              <div className="strip-stat" key={r.room}>
+                <em>{r.room} ({r.ages})</em>
+                <strong>{r.ratio}</strong>
+                <span>{r.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

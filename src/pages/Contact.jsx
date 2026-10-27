@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { SITE, FORMSPREE } from '../site'
+import { SITE, FORMS } from '../site'
 import { submitForm } from '../forms'
 
 export default function Contact() {
@@ -19,7 +19,7 @@ export default function Contact() {
     setSubmitting(true)
     setError(false)
     try {
-      await submitForm(FORMSPREE.contact, {
+      await submitForm(FORMS.contact, {
         _subject: 'Website message',
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,
@@ -69,6 +69,14 @@ export default function Contact() {
                 <div>
                   <strong>Email</strong>
                   <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+                </div>
+              </div>
+
+              <div className="contact-info-item">
+                <div className="ci-icon">🕖</div>
+                <div>
+                  <strong>Hours</strong>
+                  <p>{SITE.hours}</p>
                 </div>
               </div>
 

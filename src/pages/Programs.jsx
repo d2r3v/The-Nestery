@@ -23,9 +23,10 @@ const details = {
       ['Sensory Exploration', 'Infants are provided with developmentally appropriate opportunities to explore through touch, sound, sight, movement, textures, music, and a variety of safe materials.'],
       ['Movement & Physical Development', 'Daily experiences encourage infants to develop strength, coordination, balance, body awareness, and emerging gross and fine motor skills.'],
       ['Communication & Language', 'Educators engage infants through conversations, songs, stories, gestures, sounds, and responsive interactions that encourage early communication and language development.'],
-      ['Early Independence', 'As infants grow, educators encourage participation in age-appropriate routines and experiences, supporting emerging independence and confidence.'],
+      ['Growing Independence', 'As infants grow, educators encourage participation in age-appropriate routines and experiences, supporting emerging independence and confidence.'],
       ['Safe Exploration', 'Our environment provides opportunities for infants to explore, investigate, and discover while receiving attentive supervision and responsive support.'],
       ['Family Partnerships', 'We value strong relationships with families and encourage ongoing communication about each child’s routines, development, interests, and experiences.'],
+      ['Health, Hygiene & Well-Being', 'We prioritize each infant’s health, safety, and comfort through attentive supervision, safe sleep practices, proper hygiene, and clean, welcoming environments. Our educators follow established health and safety procedures to support a healthy and nurturing space for every child.'],
     ],
   },
   toddler: {
@@ -58,6 +59,7 @@ const details = {
       ['Social Learning & Relationships', 'Children have opportunities to build friendships, collaborate, share ideas, practice cooperation, develop empathy, and learn strategies for resolving conflicts in respectful and supportive ways.'],
       ['Independence & Confidence', 'Children are encouraged to make choices, take responsibility for age-appropriate tasks, participate in classroom routines, and develop confidence in their abilities.'],
       ['Creativity & Inquiry', 'Through art, music, movement, sensory experiences, science, nature, construction, dramatic play, and inquiry-based experiences, children are encouraged to express themselves and explore how the world around them works.'],
+      ['STEAM Learning & Exploration', 'Children explore science, technology, engineering, arts, and mathematics through hands-on activities and meaningful play. From building structures and experimenting with materials to exploring nature, creating art, and solving problems, children develop curiosity, creativity, critical thinking, and early problem-solving skills.'],
     ],
   },
 }
@@ -164,6 +166,13 @@ export default function Programs() {
                       </div>
                     </div>
                     <div className="program-stat-row">
+                      <span className="stat-icon">🏠</span>
+                      <div>
+                        <strong>{p.groupSize}</strong>
+                        <span>Maximum group size</span>
+                      </div>
+                    </div>
+                    <div className="program-stat-row">
                       <span className="stat-icon">🌿</span>
                       <div>
                         <strong>Play-Based Learning</strong>
@@ -173,8 +182,8 @@ export default function Programs() {
                     <div className="program-stat-row">
                       <span className="stat-icon">☀️</span>
                       <div>
-                        <strong>2+ Hours Outdoor Play</strong>
-                        <span>Daily, weather permitting</span>
+                        <strong>2 Hours Outdoor Play Daily</strong>
+                        <span>1 hour each morning and afternoon, weather permitting</span>
                       </div>
                     </div>
                   </div>

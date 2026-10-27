@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SITE, PROGRAMS } from '../site'
+import { NAV_LINKS } from './Navbar'
 
 export default function Footer() {
   return (
@@ -32,11 +33,9 @@ export default function Footer() {
           <div>
             <h4>Quick Links</h4>
             <ul className="footer-links">
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About</Link></li>
-              <li><Link to="/gallery">Gallery</Link></li>
-              <li><Link to="/faqs">FAQs</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+              {NAV_LINKS.filter(l => l.to !== '/programs').map(l => (
+                <li key={l.to}><Link to={l.to}>{l.label}</Link></li>
+              ))}
             </ul>
           </div>
 
@@ -63,6 +62,10 @@ export default function Footer() {
               <div className="footer-contact-item">
                 <span className="icon">✉️</span>
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+              <div className="footer-contact-item">
+                <span className="icon">🕖</span>
+                <span>{SITE.hours}</span>
               </div>
             </div>
             <Link to="/waitlist" className="btn btn-accent" style={{ marginTop: '20px' }}>

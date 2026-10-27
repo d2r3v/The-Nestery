@@ -8,6 +8,10 @@ import About from './pages/About'
 import FAQs from './pages/FAQs'
 import Contact from './pages/Contact'
 import Waitlist from './pages/Waitlist'
+import Educators from './pages/Educators'
+import Admissions from './pages/Admissions'
+import Nutrition from './pages/Nutrition'
+import ParentResources from './pages/ParentResources'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -35,6 +39,10 @@ export default function App() {
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/waitlist" element={<Waitlist />} />
+          <Route path="/educators" element={<Educators />} />
+          <Route path="/admissions" element={<Admissions />} />
+          <Route path="/nutrition" element={<Nutrition />} />
+          <Route path="/parent-resources" element={<ParentResources />} />
         </Routes>
       </main>
       <Footer />
