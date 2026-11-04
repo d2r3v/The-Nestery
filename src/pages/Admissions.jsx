@@ -32,6 +32,11 @@ export default function Admissions() {
             <div>
               <p className="section-label">Admissions</p>
               <h2 className="section-title">Visiting &amp; Enrollment</h2>
+              <img
+                className="prose-split-img"
+                src="/images/girl-wooden-toys.jpg"
+                alt="Smiling girl playing with wooden toys"
+              />
             </div>
             <div className="prose">
               <p>

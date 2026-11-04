@@ -14,6 +14,14 @@ const educatorsStrive = [
   'Partner with families to support each child’s development.',
 ]
 
+const careerPhotos = [
+  '/images/treasure-hunt.jpg',
+  '/images/girl-clapping.jpg',
+  '/images/boy-play-kitchen.jpg',
+  '/images/girl-xylophone.jpg',
+  '/images/boy-shape-sorter.jpg',
+]
+
 export default function Educators() {
   return (
     <>
@@ -174,6 +182,9 @@ export default function Educators() {
       </section>
 
       <section className="careers-banner" id="careers">
+        <div className="careers-photos" aria-hidden="true">
+          {careerPhotos.map(src => <img key={src} src={src} alt="" loading="lazy" />)}
+        </div>
         <div className="container">
           <div className="careers-card">
             <h2>Career Opportunities</h2>

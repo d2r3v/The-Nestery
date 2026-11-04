@@ -49,7 +49,8 @@ export const PROGRAMS = [
     ratio: '1 Educator : 8 Children',
     groupSize: '2 Rooms of up to 24 Children',
     icon: '🖍️',
-    img: '/images/garden.webp',
+    img: '/images/friends-puzzle.jpg',
+    imgPosition: 'center 45%',
     summary: 'Inquiry, creativity, and early literacy and numeracy that build confident, curious learners ready for kindergarten.',
   },
 ]

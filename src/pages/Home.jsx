@@ -12,9 +12,8 @@ const ratios = [
 const galleryPreview = [
   '/images/finger-painting.webp',
   '/images/toddlers-walking.jpg',
-  '/images/outdoor-discovery.jpg',
   '/images/block-tower.jpg',
-  '/images/kindergarten-friends.jpg',
+  '/images/outdoor-discovery.jpg',
 ]
 
 export default function Home() {
@@ -154,7 +153,7 @@ export default function Home() {
             {PROGRAMS.map(p => (
               <div className="program-card" key={p.slug}>
                 <div className="program-card-img">
-                  <img src={p.img} alt={p.name} />
+                  <img src={p.img} alt={p.name} style={{ objectPosition: p.imgPosition }} />
                 </div>
                 <div className="program-card-body">
                   <div className="emoji">{p.icon}</div>

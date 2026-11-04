@@ -610,11 +610,13 @@ button { cursor: pointer; font-family: inherit; }
   margin-top: 40px;
 }
 
-/* img 1: tall left column */
+/* img 1: tall left column; with only 4 photos the last one spans the bottom row */
 .gallery-bento img:nth-child(1) {
   grid-row: 1 / 3;
   border-radius: var(--radius);
 }
+
+.gallery-bento img:nth-child(4):last-child { grid-column: 2 / 4; }
 
 .gallery-bento img {
   width: 100%;
@@ -633,6 +635,7 @@ button { cursor: pointer; font-family: inherit; }
   }
   .gallery-bento img:nth-child(1) { grid-row: auto; grid-column: 1 / 3; aspect-ratio: 2; }
   .gallery-bento img { aspect-ratio: 1; }
+  .gallery-bento img:nth-child(4):last-child { grid-column: 1 / 3; aspect-ratio: 2; }
 }
 
 /* ── Full Gallery ─────────────────────────── */
@@ -963,6 +966,10 @@ button { cursor: pointer; font-family: inherit; }
   object-fit: cover;
 }
 
+/* small cut-out graphic: show whole image, no card frame */
+.about-intro-image.contain { box-shadow: none; border-radius: 0; text-align: center; }
+.about-intro-image.contain img { width: auto; max-width: 100%; height: auto; max-height: 320px; object-fit: contain; display: block; margin: 0 auto; }
+
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1242,6 +1249,15 @@ button { cursor: pointer; font-family: inherit; }
   margin-bottom: 56px;
 }
 
+.prose-split-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 28px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
 .check-list {
   list-style: none;
   margin: 14px 0;
@@ -1389,6 +1405,9 @@ button { cursor: pointer; font-family: inherit; }
 .pillar:nth-child(4n+3) { border-top: 4px solid #C9785B; }
 .pillar:nth-child(4n+4) { border-top: 4px solid #B98B66; }
 
+.pillar-column { display: flex; flex-direction: column; gap: 24px; }
+.pillar-column:nth-child(2) .pillar:first-child { border-top-color: var(--accent); }
+
 .strive-card {
   background: #fff;
   border-radius: var(--radius);
@@ -1488,10 +1507,29 @@ button { cursor: pointer; font-family: inherit; }
 
 /* ── Educators: careers banner ────────────── */
 .careers-banner {
+  position: relative;
   padding: 72px 0;
-  background: linear-gradient(rgba(46,59,48,0.35), rgba(46,59,48,0.35)),
-    url('/images/kindergarten-friends.jpg') center / cover no-repeat;
+  overflow: hidden;
 }
+
+/* row of photos behind the card */
+.careers-photos {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.careers-photos img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+.careers-photos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(46,59,48,0.25);
+}
+
+.careers-banner .container { position: relative; }
 
 .careers-card {
   max-width: 820px;
@@ -1551,4 +1589,6 @@ button { cursor: pointer; font-family: inherit; }
 @media (max-width: 768px) {
   .resource-groups { grid-template-columns: 1fr; }
   .careers-card { padding: 32px 24px; }
+  .careers-photos { grid-template-columns: repeat(3, 1fr); }
+  .careers-photos img:nth-child(n+4) { display: none; }
 }

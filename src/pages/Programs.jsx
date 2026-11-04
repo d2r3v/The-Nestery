@@ -79,6 +79,11 @@ export default function Programs() {
             <div>
               <p className="section-label">Our Approach</p>
               <h2 className="section-title">Emergent, Play-Based, Intentional</h2>
+              <img
+                className="prose-split-img"
+                src="/images/girl-stacking-blocks.png"
+                alt="Young girl stacking colourful wooden blocks"
+              />
             </div>
             <div className="prose">
               <p>
@@ -137,7 +142,7 @@ export default function Programs() {
             return (
               <div className="program-detail-card" id={p.slug} key={p.slug}>
                 <div className="program-detail-img">
-                  <img src={p.img} alt={p.name} />
+                  <img src={p.img} alt={p.name} style={{ objectPosition: p.imgPosition }} />
                 </div>
                 <div className="program-detail-inner">
                   <div className="program-detail-body">
