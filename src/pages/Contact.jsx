@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { SITE, FORMS } from '../site'
+import { SITE } from '../site'
 import { submitForm } from '../forms'
 
 export default function Contact() {
@@ -19,7 +19,7 @@ export default function Contact() {
     setSubmitting(true)
     setError(false)
     try {
-      await submitForm(FORMS.contact, {
+      await submitForm({
         _subject: 'Website message',
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,

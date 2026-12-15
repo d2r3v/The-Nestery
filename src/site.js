@@ -14,11 +14,10 @@ export const SITE = {
   instagram: { handle: '@nesterychildcare', url: 'https://www.instagram.com/nesterychildcare' },
 }
 
-// Form submissions are emailed to SITE.email via FormSubmit (https://formsubmit.co).
-// The first submission sends an activation email to that inbox, which must be confirmed once.
+// Form submissions are emailed via Web3Forms (https://web3forms.com) to the inbox
+// the access key was created with. The key is safe to publish.
 export const FORMS = {
-  contact: `https://formsubmit.co/ajax/${SITE.email}`,
-  waitlist: `https://formsubmit.co/ajax/${SITE.email}`,
+  accessKey: '7a780ed8-858a-453e-9461-aa3e2667d211',
 }
 
 export const PROGRAMS = [
